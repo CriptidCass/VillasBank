@@ -1,0 +1,26 @@
+.root{
+    -fx-background-color: rgb(246, 248, 148);
+    -fx-font-family: Arial, Helvetica, sans-serif;
+}
+
+.label{
+    -fx-font-size: 15;
+    -fx-text-fill: #3c0f05;
+}
+
+.text-field {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 35px;
+    -fx-prompt-text-fill: #999999;
+}
+
+.button{
+    -fx-background-color: #3c0f05;
+    -fx-text-fill: #fff9ba;
+    -fx-font-size: 14;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+}
+button:hover{
+    -fx-background-color: #5a4107;
+}
