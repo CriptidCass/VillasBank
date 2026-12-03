@@ -1,0 +1,58 @@
+.root-login{
+    -fx-background-color: #070d1a;
+    -fx-padding: 30 24;
+    -fx-font-family: Arial, Helvetica, sans-serif;
+}
+
+.slogan, .subtitulo { -fx-text-fill: #c9d1e0; -fx-font-size:14px; }
+.titulo { -fx-text-fill: #c9d1e0; -fx-font-size:28px; -fx-font-weight: bold; }
+
+.campos {
+    -fx-background-color: #131c2e;
+    -fx-background-radius: 14;
+    -fx-border-color: #2a3550;
+    -fx-border-radius: 14;
+    -fx-padding: 6 16;
+    -fx-pref-height: 50px;
+}
+
+.input {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #9aa5bd;
+    -fx-font-size: 16px;
+}
+.input:focused { -fx-background-color: transparent; -fx-background-insets: 0; }
+
+.check { -fx-text-fill: white; }
+
+.btnLogin {
+    -fx-background-color: #0a9be0;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-pref-height: 50px;
+    -fx-cursor: hand;
+}
+.btnSignin {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #19b6c9;
+    -fx-border-radius: 12;
+    -fx-pref-height: 44px;
+    -fx-cursor: hand;
+}
+
+.input-registro {
+    -fx-background-color: #131c2e;
+    -fx-background-radius: 14;
+    -fx-border-color: #2a3550;
+    -fx-border-radius: 14;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #9aa5bd;
+    -fx-font-size: 15px;
+    -fx-pref-height: 46px;
+    -fx-padding: 0 16;
+}

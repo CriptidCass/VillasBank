@@ -1,15 +1,14 @@
-package com.ejemplo;
+package com.villasbank;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.Connection;
 
-import com.ejemplo.DataBase.DBConnect;
+import com.villasbank.DataBase.DBConnect;
 
 
 /**
@@ -120,8 +119,8 @@ public class App extends Application {
             System.out.println("No cargo el archivo");
             return;
         }
-        Scene scene = new Scene(root, 800, 1600);
-        scene.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+        Scene scene = new Scene(root, 1920, 1080);
+        scene.getStylesheets().add(getClass().getResource("/styles/stylesLogin.css").toExternalForm());
         stage.setScene(scene);
         stage.show(); 
 

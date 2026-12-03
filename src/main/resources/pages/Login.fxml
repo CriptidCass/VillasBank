@@ -1,15 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
 
-<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.ejemplo.controllers.MainController">
+<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx"
+xmlns:fx="http://javafx.com/fxml" fx:controller="com.villasbank.controllers.LoginController"
+styleClass="root-login"
+stylesheets="@../styles/stylesLogin.css">
 
-    <TextField promptText="Usuario" />
-    <PasswordField promptText="Contraseña" />
-    <Button text="Ingresar"/>
+    <!--  Parte gráfica: Logo y eslogan  -->
+
+    <ImageView fitWidth="128" fitHeight="128" preserveRatio="true">
+        <image><Image url="@../assets/krita.png"/></image>
+    </ImageView>
+    <Label text="VillasBank" styleClass="logoVillas"/>
+    <Label text="Tu dinero, bajo control." styleClass="slogan"/>
+
+    <!-- Parte formulario: Login -->
+    <Label text="¡Bienvenido!" styleClass="titulo"/>
+    <Label text="Ingresa tus datos para acceder" styleClass="subtitulo"/>
+    
+    <!-- Campo Usuario -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="campos">
+        <ImageView fitWidth="22" preserveRatio="true">
+            <image><Image url="@../assets/icons/usuario.png"/></image>
+        </ImageView>
+            <TextField fx:id="txtUser" promptText="Usuario" styleClass="input" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Campo Contraseña -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="campos">
+        <ImageView fitWidth="22" preserveRatio="true">
+            <image><Image url="@../assets/icons/candado.png"/></image>
+        </ImageView>
+            <PasswordField fx:id="txtpassword" promptText="Contraseña" styleClass="input" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <CheckBox fx:id="showPassword" text="Mostrar Contraseña" styleClass="check" />
+
+    <!-- Login y Sign In -->
+    <Button fx:id="btnLogin" text="Iniciar Sesión" styleClass="btnLogin" maxWidth="256" />
+    <Label text="¿No tienes una cuenta?" styleClass="Registrarse" />
+    <Button fx:id="btnSignin" text="Registrarse" styleClass="btnSignin" maxWidth="256" />
+    
 </VBox>

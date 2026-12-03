@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.RegisterController"
+      alignment="TOP_CENTER" spacing="12" styleClass="root-login"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <Label text="Crear cuenta" styleClass="titulo"/>
+    <Label text="Completa tus datos para registrarte" styleClass="subtitulo"/>
+
+    <TextField fx:id="txtUsuario" promptText="Usuario" styleClass="input-registro"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="txtNombre" promptText="Nombre" styleClass="input-registro" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtApellido" promptText="Apellido" styleClass="input-registro" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <TextField fx:id="txtCorreo" promptText="Correo electrónico" styleClass="input-registro"/>
+    <TextField fx:id="txtTelefono" promptText="Teléfono (10 dígitos)" styleClass="input-registro"/>
+    <PasswordField fx:id="txtPassword" promptText="Contraseña" styleClass="input-registro"/>
+    <PasswordField fx:id="txtConfirmar" promptText="Confirmar contraseña" styleClass="input-registro"/>
+
+    <Button text="Registrarse" onAction="#onRegistrar"
+            styleClass="btn-primario" maxWidth="Infinity"/>
+    <Button text="Volver al inicio de sesión" onAction="#onVolver"
+            styleClass="btn-secundario" maxWidth="Infinity"/>
+</VBox>
