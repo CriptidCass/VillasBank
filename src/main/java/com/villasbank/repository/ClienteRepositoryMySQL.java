@@ -1,0 +1,56 @@
+package com.villasbank.repository;
+
+import java.sql.*;
+import com.villasbank.DataBase.DBConnect;
+import com.villasbank.models.User;
+import com.villasbank.util.NumeroCuenta;
+
+public class ClienteRepositoryMySQL implements ClienteRepository{
+
+    @Override 
+    public int guardarConCuenta(User c) {
+        String sqlUsuario = "INSERT INTO usuarios (usuario, nombre, apellido, contrasena, telefono, correo, rol) "
+        + "VALUES (?,?,?,?,?,?,?)";
+        String sqlCuenta = "INSERT INTO cuentas (Id_Usuario, Numero_cuenta, Saldo) VALUES (?,?,0.00)";
+
+        try (Connection conn = DBConnect.connect()){
+            conn.setAutoCommit(false);
+        try {
+                int idUsuario;
+
+                try (PreparedStatement ps = conn.prepareStatement(sqlUsuario, Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setString(1, c.getUsuario());
+                    ps.setString(2, c.getNombre());
+                    ps.setString(3, c.getApellido());
+                    ps.setString(4, c.getPassword());
+                    ps.setString(5, c.getTelefono());
+                    ps.setString(6, c.getCorreo());
+                    ps.setString(7, c.getRol().name());
+                    ps.executeUpdate();
+
+                    try (ResultSet keys = ps.getGeneratedKeys()) {
+                        if (!keys.next()) throw new SQLException("No se obtuvo el id del usuario");
+                        idUsuario = keys.getInt(1);
+                    }
+                }
+
+                try (PreparedStatement ps = conn.prepareStatement(sqlCuenta)) {
+                    ps.setInt(1, idUsuario);
+                    ps.setString(2, NumeroCuenta.desdeIdUsuario(idUsuario));
+                    ps.executeUpdate();
+                }
+
+                conn.commit();
+                return idUsuario;
+
+            } catch (SQLException e) {
+                conn.rollback(); 
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al registrar al cliente", e);
+        }    
+        
+    }
+    
+}

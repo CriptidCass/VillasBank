@@ -36,14 +36,17 @@ stylesheets="@../styles/stylesLogin.css">
         <ImageView fitWidth="22" preserveRatio="true">
             <image><Image url="@../assets/icons/candado.png"/></image>
         </ImageView>
-            <PasswordField fx:id="txtpassword" promptText="Contraseña" styleClass="input" HBox.hgrow="ALWAYS"/>
+            <StackPane HBox.hgrow="ALWAYS">
+                <PasswordField fx:id="txtPassword" promptText="Contraseña" styleClass="input"/>
+                <TextField fx:id="txtPasswordVisible" promptText="Contraseña" styleClass="input" visible="false" managed="false"/>
+            </StackPane>
     </HBox>
 
-    <CheckBox fx:id="showPassword" text="Mostrar Contraseña" styleClass="check" />
+    <CheckBox fx:id="chkMostrar" text="Mostrar contraseña" styleClass="check" onAction="#onMostrarPassword"/>
 
     <!-- Login y Sign In -->
-    <Button fx:id="btnLogin" text="Iniciar Sesión" styleClass="btnLogin" maxWidth="256" />
+   <Button fx:id="btnLogin" text="Iniciar sesión" onAction="#onLogin" styleClass="btnLogin" maxWidth="256"/>
     <Label text="¿No tienes una cuenta?" styleClass="Registrarse" />
-    <Button fx:id="btnSignin" text="Registrarse" styleClass="btnSignin" maxWidth="256" />
+    <Button fx:id="btnRegistro" text="Registrarse" onAction="#onRegistro" styleClass="btnSignin" maxWidth="256"/>
     
 </VBox>

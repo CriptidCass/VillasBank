@@ -3,6 +3,7 @@ package com.villasbank.service;
 import java.util.regex.Pattern;
 import com.villasbank.exception.ValidacionException;
 import com.villasbank.models.*;
+import com.villasbank.repository.ClienteRepository;
 import com.villasbank.repository.UserRepository;
 
 public class RegistroServiceImpl implements RegistroService {
@@ -11,10 +12,12 @@ public class RegistroServiceImpl implements RegistroService {
     private static final String DOMINIO_ADMIN = "@villasbank.com";
 
     private final UserRepository repo;
+    private final ClienteRepository clienteRepo;
     private final CodigoAdminService codigos;
 
-    public RegistroServiceImpl(UserRepository repo, CodigoAdminService codigos) {
+    public RegistroServiceImpl(UserRepository repo, ClienteRepository clienteRepo, CodigoAdminService codigos) {
         this.repo = repo;
+        this.clienteRepo = clienteRepo;
         this.codigos = codigos;
     }
 
@@ -45,7 +48,10 @@ public class RegistroServiceImpl implements RegistroService {
 
         User nuevo = new User(0, r.usuario().trim(), r.nombre().trim(), r.apellido().trim(),
                 r.password(), r.telefono().trim(), r.correo().trim().toLowerCase(), rol);
-        nuevo.setId(repo.save(nuevo));
+                int id = (rol == Rol.CLIENTE)
+                ? clienteRepo.guardarConCuenta(nuevo)
+                : repo.save(nuevo);    
+                nuevo.setId(id);
         return nuevo;
     }
 
@@ -61,4 +67,5 @@ public class RegistroServiceImpl implements RegistroService {
     }
 
     private boolean vacio(String s) { return s == null || s.isBlank(); }
+
 }
