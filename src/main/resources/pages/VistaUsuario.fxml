@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.villasbank.controllers.VistaUsuarioController"
+    spacing="18" styleClass="root-vista"
+    stylesheets="@../styles/stylesLogin.css">
+
+    <!-- Barra superior de la pantalla (futuro yo, reutilizala) -->
+     <BorderPane>
+        <left>
+            <Button fx:id="btnMenu" text="Menú" onAction="#onMenu" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgMenu" fitWidth="26" preserveRatio="true" /></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+        <right>
+            <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgSalir" fitWidth="26" preserveRatio="true" /></graphic>
+            </Button>
+        </right>
+     </BorderPane>
+
+     <Label fx:id="lblSaludo" text="Hola" styleClass="titulo"/>
+
+     <!-- Tarjeta de saldo -->
+      <VBox spacing="6" styleClass="tarjeta">
+        <Label text="Saldo Disponible" styleClass="subtitulo"/>
+        <Label fx:id="lblSaldo" text="\$0.00" styleClass="saldo"/>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label fx:id="lblCuenta" text="Cuenta: ****" styleClass="subtitulo"/>
+            <Button fx:id="btnOjo" text="Ver" onAction="#onToggleCuenta" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgOjo" fitWidth="22" preserveRatio="true"/></graphic>
+            </Button>
+        </HBox>
+      </VBox>
+
+      <!-- Acciones o botones -->
+    <HBox spacing="12">
+        <Button text="Transferir" onAction="#onTransferir" styleClass="btn-accion"
+                contentDisplay="TOP" HBox.hgrow="ALWAYS" maxWidth="255">
+            <graphic><ImageView fx:id="imgTransferir" fitWidth="32" preserveRatio="true"/></graphic>
+        </Button>
+        <Button text="Depositar" onAction="#onDepositar" styleClass="btn-accion"
+                contentDisplay="TOP" HBox.hgrow="ALWAYS" maxWidth="255">
+            <graphic><ImageView fx:id="imgDepositar" fitWidth="32" preserveRatio="true"/></graphic>
+        </Button>
+        <Button text="Movimientos" onAction="#onMovimientos" styleClass="btn-accion"
+                contentDisplay="TOP" HBox.hgrow="ALWAYS" maxWidth="255">
+            <graphic><ImageView fx:id="imgMovimientos" fitWidth="32" preserveRatio="true"/></graphic>
+        </Button>
+    </HBox>
+
+</VBox>

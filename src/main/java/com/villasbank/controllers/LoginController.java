@@ -4,6 +4,7 @@ import com.villasbank.service.AuthService;
 import com.villasbank.service.AuthServiceImpl;
 import com.villasbank.service.CodigoAdminServiceImpl;
 import com.villasbank.util.DialogoCodigo;
+import com.villasbank.util.Sesion;
 import com.villasbank.util.navigator;
 
 import java.util.Optional;
@@ -81,7 +82,18 @@ public class LoginController {
             }
         }
 
-        mostrar(AlertType.INFORMATION, "Bienvenido, " + user.get().getNombre());
+        Sesion.iniciar(user.get());
+
+        try {
+            if (user.get().getRol() == Rol.ADMIN) {
+                mostrar(AlertType.INFORMATION, "Bienvenido, Admin 0w0");
+            }else {
+                navigator.ir("VistaUsuario");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            mostrar(AlertType.ERROR, "No se pudo abrir la pantalla principal");
+        }
     }
 
     @FXML

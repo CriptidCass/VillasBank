@@ -56,3 +56,29 @@
     -fx-pref-height: 46px;
     -fx-padding: 0 16;
 }
+
+
+.root-vista { -fx-background-color: #070d1a; -fx-padding: 20; }
+.logo-blanco { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.logo-cian { -fx-text-fill: #19b6c9; -fx-font-size: 22px; -fx-font-weight: bold; }
+.btn-icono { -fx-background-color: transparent; -fx-text-fill: #c9d1e0; -fx-cursor: hand; -fx-padding: 4; }
+.tarjeta {
+    -fx-background-color: #131c2e;
+    -fx-background-radius: 16;
+    -fx-border-color: #2a3550;
+    -fx-border-radius: 16;
+    -fx-padding: 18;
+}
+.saldo { -fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold; }
+
+.btn-accion {
+    -fx-background-color: #131c2e;
+    -fx-text-fill: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #2a3550;
+    -fx-border-radius: 14;
+    -fx-pref-height: 90px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.btn-accion:hover { -fx-background-color: #1b2740; }

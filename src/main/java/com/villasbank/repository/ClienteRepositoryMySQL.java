@@ -9,6 +9,7 @@ public class ClienteRepositoryMySQL implements ClienteRepository{
 
     @Override 
     public int guardarConCuenta(User c) {
+
         String sqlUsuario = "INSERT INTO usuarios (usuario, nombre, apellido, contrasena, telefono, correo, rol) "
         + "VALUES (?,?,?,?,?,?,?)";
         String sqlCuenta = "INSERT INTO cuentas (Id_Usuario, Numero_cuenta, Saldo) VALUES (?,?,0.00)";
@@ -36,7 +37,7 @@ public class ClienteRepositoryMySQL implements ClienteRepository{
 
                 try (PreparedStatement ps = conn.prepareStatement(sqlCuenta)) {
                     ps.setInt(1, idUsuario);
-                    ps.setString(2, NumeroCuenta.desdeIdUsuario(idUsuario));
+                    ps.setString(2, generarNumeroUnico(conn));
                     ps.executeUpdate();
                 }
 
@@ -49,8 +50,23 @@ public class ClienteRepositoryMySQL implements ClienteRepository{
             }
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar al cliente", e);
-        }    
+        }
         
     }
+
+    //Este metodo funciona para que no se repita un número
+        private String generarNumeroUnico(Connection conn) throws SQLException {
+            String sql = "SELECT 1 FROM cuentas WHERE Numero_cuenta = ?";
+            for (int i = 0; 0 < 10; i++){
+                String numero = NumeroCuenta.generar();
+                try (PreparedStatement ps = conn. prepareStatement(sql)){
+                    ps.setString(1, numero);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) return numero;
+                    }
+                }
+                throw new SQLException("No se pudo generar un número de cuenta único");
+            }
+        }
     
 }
