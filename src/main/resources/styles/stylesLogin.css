@@ -82,3 +82,26 @@
     -fx-cursor: hand;
 }
 .btn-accion:hover { -fx-background-color: #1b2740; }
+
+
+.btn-link { -fx-background-color: transparent; -fx-text-fill: #19b6c9; -fx-cursor: hand; }
+
+.table-view {
+    -fx-control-inner-background: #131c2e;
+    -fx-background-color: #131c2e;
+    -fx-background-radius: 12;
+    -fx-border-color: #2a3550;
+    -fx-border-radius: 12;
+}
+.table-view .column-header-background { -fx-background-color: #0d1526; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #0d1526;
+    -fx-border-color: #2a3550;
+    -fx-size: 36px;
+}
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: #131c2e; -fx-table-cell-border-color: #2a3550; }
+.table-row-cell:odd { -fx-background-color: #101828; }
+.table-row-cell:selected { -fx-background-color: #1b2740; }
+.table-row-cell:empty { -fx-background-color: transparent; }
+.table-cell { -fx-text-fill: white; -fx-font-size: 13px; }

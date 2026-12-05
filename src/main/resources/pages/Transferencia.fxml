@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.TransferenciaController"
+      spacing="14" styleClass="root-vista"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <BorderPane>
+        <left>
+            <Button fx:id="btnVolver" text="Volver" onAction="#onVolver" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgVolver" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+    </BorderPane>
+
+    <Label text="Transferir dinero" styleClass="titulo"/>
+
+    <Label text="Cuenta destinataria" styleClass="subtitulo"/>
+    <TextField fx:id="txtDestinatario" promptText="Buscar usuario o cuenta..." styleClass="input-registro"/>
+
+    <Label text="Cantidad" styleClass="subtitulo"/>
+    <TextField fx:id="txtCantidad" promptText="Ingresa el monto" styleClass="input-registro"/>
+
+    <Button text="Continuar" onAction="#onContinuar" styleClass="btnLogin" maxWidth="Infinity"/>
+</VBox>

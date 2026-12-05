@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.MovimientosController"
+      spacing="14" styleClass="root-vista"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <BorderPane>
+        <left>
+            <Button fx:id="btnVolver" text="Volver" onAction="#onVolver" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgVolver" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+    </BorderPane>
+
+    <Label text="Movimientos" styleClass="titulo"/>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="115"/>
+            <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="100"/>
+            <TableColumn fx:id="colDestinatario" text="Destinatario" prefWidth="115"/>
+        </columns>
+    </TableView>
+
+    <VBox styleClass="tarjeta" alignment="CENTER">
+        <Label fx:id="lblPie" styleClass="subtitulo"/>
+    </VBox>
+</VBox>

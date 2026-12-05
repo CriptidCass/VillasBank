@@ -16,7 +16,10 @@ stylesheets="@../styles/stylesLogin.css">
     <ImageView fitWidth="128" fitHeight="128" preserveRatio="true">
         <image><Image url="@../assets/krita.png"/></image>
     </ImageView>
-    <Label text="VillasBank" styleClass="logoVillas"/>
+    <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+    </HBox>
     <Label text="Tu dinero, bajo control." styleClass="slogan"/>
 
     <!-- Parte formulario: Login -->

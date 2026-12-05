@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.DepositoController"
+      spacing="14" styleClass="root-vista"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <BorderPane>
+        <left>
+            <Button fx:id="btnVolver" text="Volver" onAction="#onVolver" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgVolver" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+    </BorderPane>
+
+    <Label text="Depositar dinero" styleClass="titulo"/>
+
+    <Label text="Cantidad" styleClass="subtitulo"/>
+    <TextField fx:id="txtCantidad" promptText="Ingresa el monto" styleClass="input-registro"/>
+
+    <VBox styleClass="tarjeta">
+        <Label fx:id="lblSms" wrapText="true" styleClass="subtitulo"/>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Código de verificación" styleClass="subtitulo"
+               HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="Reenviar código" onAction="#onReenviar" styleClass="btn-link"/>
+    </HBox>
+    <TextField fx:id="txtCodigo" promptText="Ingresa el código" styleClass="input-registro"/>
+
+    <Button text="Confirmar depósito" onAction="#onConfirmar"
+            styleClass="btnLogin" maxWidth="Infinity"/>
+</VBox>
