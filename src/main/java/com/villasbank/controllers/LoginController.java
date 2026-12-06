@@ -85,15 +85,11 @@ public class LoginController {
         Sesion.iniciar(user.get());
 
         try {
-            if (user.get().getRol() == Rol.ADMIN) {
-                mostrar(AlertType.INFORMATION, "Bienvenido, Admin 0w0");
-            }else {
-                navigator.ir("VistaUsuario");
-            }
+            navigator.ir(user.get().getRol() == Rol.ADMIN ? "VistaAdmin" : "VistaUsuario");
         } catch (Exception e) {
             e.printStackTrace();
-            mostrar(AlertType.ERROR, "No se pudo abrir la pantalla principal");
-        }
+            mostrar(AlertType.ERROR, "No se pudo abrir la pantalla principal 7-7");
+}
     }
 
     @FXML
@@ -102,7 +98,7 @@ public class LoginController {
             navigator.ir("Register");
         } catch (RuntimeException e) {
             e.printStackTrace();
-            mostrar(AlertType.ERROR, "No se pudo abrir la pantalla de registro.");
+            mostrar(AlertType.ERROR, "No se pudo abrir la pantalla de registro. >:(");
         }
     }
 

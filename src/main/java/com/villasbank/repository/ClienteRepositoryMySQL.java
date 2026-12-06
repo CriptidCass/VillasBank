@@ -68,5 +68,52 @@ public class ClienteRepositoryMySQL implements ClienteRepository{
                 throw new SQLException("No se pudo generar un número de cuenta único");
             }
         }
+
+        @Override
+    public boolean eliminar(int idUsuario, int idCuenta) {
+    String sqlTransferencias = "DELETE FROM transferencias WHERE cuenta_origen = ? OR cuenta_destino = ?";
+    String sqlDepositos = "DELETE FROM depositos WHERE Id_Cuenta = ?";
+    String sqlCuenta = "DELETE FROM cuentas WHERE Id_Cuenta = ? AND Saldo = 0";
+    String sqlUsuario = "DELETE FROM usuarios WHERE Id_Usuario = ? AND rol = 'CLIENTE'";
+
+    try (Connection conn = DBConnect.connect()) {
+        conn.setAutoCommit(false);
+        try {
+            try (PreparedStatement ps = conn.prepareStatement(sqlTransferencias)) {
+                ps.setInt(1, idCuenta);
+                ps.setInt(2, idCuenta);
+                ps.executeUpdate();
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sqlDepositos)) {
+                ps.setInt(1, idCuenta);
+                ps.executeUpdate();
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sqlCuenta)) {
+                ps.setInt(1, idCuenta);
+                if (ps.executeUpdate() == 0) {
+                    conn.rollback();
+                    return false;
+                }
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(sqlUsuario)) {
+                ps.setInt(1, idUsuario);
+                if (ps.executeUpdate() == 0)
+                    throw new SQLException("El usuario no existe o no es cliente ._.?");
+            }
+
+            conn.commit();
+            return true;
+
+        } catch (SQLException e) {
+            conn.rollback();
+            throw e;
+        }
+    } catch (SQLException e) {
+        throw new RuntimeException("Error al eliminar al cliente x-x", e);
+    }
+}
     
 }

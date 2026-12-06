@@ -33,6 +33,7 @@ public class DepositoRepositoryMySQL implements DepositoRepository{
                     ps.setInt(1, idCuenta);
                     ps.setBigDecimal(2, monto);
                     ps.setTimestamp(3, Timestamp.valueOf(ahora));
+                    ps.executeUpdate();
                 }
                 try (PreparedStatement ps = conn.prepareStatement(sqlSaldo)) {
                     ps.setBigDecimal(1, monto);

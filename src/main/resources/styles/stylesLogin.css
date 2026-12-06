@@ -105,3 +105,17 @@
 .table-row-cell:selected { -fx-background-color: #1b2740; }
 .table-row-cell:empty { -fx-background-color: transparent; }
 .table-cell { -fx-text-fill: white; -fx-font-size: 13px; }
+
+.nombre-cliente { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.saldo-detalle { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; }
+
+.btn-peligro {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ff5c5c;
+    -fx-border-color: #ff5c5c;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-pref-height: 44px;
+    -fx-cursor: hand;
+}
+.btn-peligro:disabled { -fx-opacity: 0.4; }

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.VistaAdminController"
+      spacing="14" styleClass="root-vista"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <BorderPane>
+        <left>
+            <Button fx:id="btnMenu" text="Menú" onAction="#onMenu" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgMenu" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+        <right>
+            <Button fx:id="btnSalir" text="Salir" onAction="#onSalir" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgSalir" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </right>
+    </BorderPane>
+
+    <Label text="Clientes registrados" styleClass="titulo"/>
+
+    <TextField fx:id="txtBuscar" promptText="Buscar cliente..." styleClass="input-registro"/>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="120"/>
+            <TableColumn fx:id="colCuenta" text="Cuenta" prefWidth="130"/>
+            <TableColumn fx:id="colSaldo" text="Saldo" prefWidth="100"/>
+            <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="70" sortable="false"/>
+        </columns>
+    </TableView>
+
+    <VBox styleClass="tarjeta" alignment="CENTER">
+        <Label fx:id="lblConteo" styleClass="subtitulo"/>
+    </VBox>
+</VBox>

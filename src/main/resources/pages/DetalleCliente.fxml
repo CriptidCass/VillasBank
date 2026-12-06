@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.villasbank.controllers.DetalleClienteController"
+      spacing="14" styleClass="root-vista"
+      stylesheets="@../styles/stylesLogin.css">
+
+    <BorderPane>
+        <left>
+            <Button fx:id="btnVolver" text="Volver" onAction="#onVolver" styleClass="btn-icono">
+                <graphic><ImageView fx:id="imgVolver" fitWidth="26" preserveRatio="true"/></graphic>
+            </Button>
+        </left>
+        <center>
+            <HBox alignment="CENTER">
+                <Label text="VILLAS" styleClass="logo-blanco"/>
+                <Label text="BANK" styleClass="logo-cian"/>
+            </HBox>
+        </center>
+    </BorderPane>
+
+    <Label text="Detalle del cliente" styleClass="titulo"/>
+
+    <HBox spacing="14" alignment="CENTER_LEFT">
+        <ImageView fx:id="imgAvatar" fitWidth="64" preserveRatio="true"/>
+        <VBox spacing="4">
+            <Label fx:id="lblNombre" styleClass="nombre-cliente"/>
+            <Label fx:id="lblUsuario" styleClass="subtitulo"/>
+            <Label fx:id="lblCuenta" styleClass="subtitulo"/>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="tarjeta" alignment="CENTER">
+        <Label fx:id="lblSaldo" styleClass="saldo-detalle"/>
+    </VBox>
+
+    <Label text="Movimientos recientes" styleClass="subtitulo"/>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="140"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+            <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Button fx:id="btnEliminar" text="Eliminar cliente" onAction="#onEliminar"
+            styleClass="btn-peligro" maxWidth="Infinity"/>
+    <Label text="Solo si el saldo es de $0.00" styleClass="subtitulo"
+           maxWidth="Infinity" alignment="CENTER"/>
+</VBox>
