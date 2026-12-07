@@ -23,7 +23,7 @@
     <PasswordField fx:id="txtConfirmar" promptText="Confirmar contraseña" styleClass="input-registro"/>
 
     <Button text="Registrarse" onAction="#onRegistrar"
-            styleClass="btn-primario" maxWidth="Infinity"/>
+            styleClass="btnLogin" maxWidth="Infinity"/>
     <Button text="Volver al inicio de sesión" onAction="#onVolver"
-            styleClass="btn-secundario" maxWidth="Infinity"/>
+            styleClass="btnSignin" maxWidth="Infinity"/>
 </VBox>
